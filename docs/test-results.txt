@@ -1,0 +1,92 @@
+PASS | Linked list insert depan/belakang
+PASS | Linked list search/delete
+PASS | Linked list tidak ditemukan
+PASS | Circular wrap
+PASS | Circular satu node
+PASS | Circular kosong
+PASS | Stack kosong
+PASS | Stack penuh/LIFO
+PASS | Stack clear
+PASS | Queue penuh
+PASS | Queue wrap FIFO
+PASS | Queue restore front
+PASS | Queue clear/underflow
+PASS | BST inorder/preorder/postorder
+PASS | BST min/max/duplikat
+PASS | BST delete dua anak
+PASS | CSV 24 batch, 12 permintaan
+PASS | Rekursi base case
+PASS | Rekursi stok beras
+PASS | Kedaluwarsa/inspeksi ditolak
+PASS | Heap tie-break
+PASS | Graf 10 simpul 15 sisi
+PASS | Dijkstra J 17 menit
+PASS | Bobot negatif ditolak
+PASS | BFS terhubung
+PASS | Preview FEFO tanpa mutasi
+PREVIEW
+R001 | V001 | Alya | G -> A -> B -> C -> D -> F -> J (17 menit)
+B004: 5 paket
+B002: 8 paket
+B003: 2 paket
+
+PASS | Commit multi batch
+PASS | Undo pulihkan stok, queue, giliran
+PASS | Graf putus tanpa mutasi
+PASS | Stok kurang tanpa mutasi
+PASS | Evaluasi contoh FIFO FEFO
+Skenario 2 batch x 10; permintaan 10 pada hari 0 dan 3
+FIFO: tersalur 10, kedaluwarsa 10
+FEFO: tersalur 20, kedaluwarsa 0
+PASS | Preview state lengkap tetap
+PASS | ID selesai tidak dapat dipakai ulang
+PASS | Tidak hapus batch positif
+PASS | Sisi palsu ditolak, undo utuh
+PASS | Riwayat terpisah dari undo
+PASS | Donasi uang tidak menambah stok
+PASS | Pengadaan 120000, saldo 80000
+PASS | Pengadaan dana kurang atomik
+PASS | Bukti uang duplikat ditolak
+PASS | Overflow pengadaan ditolak
+PASS | Overflow kas ditolak
+PASS | Donasi nonpositif ditolak
+PASS | SKU asing ditolak
+PASS | Tanggal masuk masa depan ditolak
+PASS | Pending tidak eligible
+PASS | Inspeksi PASS eligible
+PASS | Penyesuaian tercatat
+PASS | BFS H terisolasi
+PASS | Buka jalan simetris
+PASS | Donor nonaktif tidak menerima uang/pangan
+PASS | Donor historis tidak dapat dihapus
+PASS | Undo berulang / histori reversal
+PASS | ID distribusi tidak reuse
+PASS | Batal request tetap dalam registri
+PASS | Rekonsiliasi ledger kas
+PASS | Konservasi seluruh batch
+PASS | Dijkstra source==target
+PASS | Gagal donasi tidak menghapus undo
+PASS | Tanggal maju menutup undo; batch exp hari ini ditolak
+PASS | Tanggal mundur ditolak
+PASS | Antrean penuh tidak menambah registri
+PASS | Tidak ada relawan, distribusi ditolak
+PASS | 40 graf acak, 1440 pasangan: Dijkstra/BFS vs Floyd-Warshall
+PASS | CSV header invalid ditolak
+PASS | Arsip batch habis melalui linked list delete
+PASS | Arsip mempertahankan ID dan riwayat
+PASS | Arsip stok positif ditolak
+PASS | Pengadaan pending mengurangi kas, tidak menambah stok layak
+PASS | Pengadaan pending lulus inspeksi
+PASS | Karantina batch PASS meniadakan kelayakan
+PASS | Batch gagal tidak dapat dipulihkan lewat PASS
+PASS | Inspeksi PASS kedaluwarsa ditolak
+PASS | Donasi baru kedaluwarsa PASS ditolak
+PASS | Nonaktif donor tanpa mengubah topologi BST
+PASS | Preview tetap tersedia saat undo penuh
+PASS | Commit ditolak saat undo penuh
+PASS | Heap menolak input null atau ukuran invalid tanpa mutasi
+PASS | Evaluasi menolak tanggal mundur
+PASS | Evaluasi menolak demand negatif
+PASS | Validasi kontrol pada data baru
+PASS | Rute tidak terjangkau memberikan pesan
+TOTAL PASS: 82

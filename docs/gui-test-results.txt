@@ -1,0 +1,1 @@
+PASS | Swing EDT: preview, distribusi, undo, pembaruan statistik, donasi uang, buku kas, navigasi dan tabel kas, render graf; 9 navigasi; dashboard 1000x680/1260x800; tabel master penerima dan antrean

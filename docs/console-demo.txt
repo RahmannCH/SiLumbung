@@ -1,0 +1,275 @@
+
+SiLumbung | 2026-12-15
+ 1. Statistik
+ 2. Inventaris
+ 3. Tambah depan
+ 4. Tambah belakang
+ 5. Cari batch
+ 6. Inspeksi batch
+ 7. Penyesuaian stok
+ 8. Donatur inorder
+ 9. Donatur preorder
+10. Donatur postorder
+11. Donatur min/max
+12. Cari donatur
+13. Tambah donatur
+14. Nonaktif donatur
+15. Hapus donatur
+16. Donasi uang
+17. Pengadaan PASS
+18. Buku kas
+19. Riwayat pengadaan
+20. Penerima
+21. Tambah penerima
+22. Relawan
+23. Tambah relawan
+24. Hapus relawan
+25. Antrean
+26. Tambah permintaan
+27. Batal permintaan depan
+28. Clear antrean
+29. Preview FEFO
+30. Distribusi
+31. Undo
+32. Riwayat undo
+33. Peek undo
+34. Clear undo
+35. Riwayat distribusi
+36. Riwayat permintaan
+37. Audit aktivitas
+38. Status kapasitas
+39. Graf
+40. Rute
+41. BFS
+42. Tutup jalan
+43. Buka jalan
+44. Tanggal
+45. Evaluasi
+46. Arsip batch
+47. Arsip inventaris
+48. Pengadaan PENDING
+0. Keluar > Tanggal: 2026-12-15
+Saldo simulasi: Rp0
+Batch: 24
+Arsip: 0
+BERAS_1KG: 35 paket layak
+MI_KERING: 54 paket layak
+SUSU_UHT: 42 paket layak
+BISKUIT: 48 paket layak
+Batch layak <=3 hari: 4
+Antrean: 12
+Relawan: V001 | Alya
+Stack: 0
+Riwayat distribusi: 0
+
+SiLumbung | 2026-12-15
+ 1. Statistik
+ 2. Inventaris
+ 3. Tambah depan
+ 4. Tambah belakang
+ 5. Cari batch
+ 6. Inspeksi batch
+ 7. Penyesuaian stok
+ 8. Donatur inorder
+ 9. Donatur preorder
+10. Donatur postorder
+11. Donatur min/max
+12. Cari donatur
+13. Tambah donatur
+14. Nonaktif donatur
+15. Hapus donatur
+16. Donasi uang
+17. Pengadaan PASS
+18. Buku kas
+19. Riwayat pengadaan
+20. Penerima
+21. Tambah penerima
+22. Relawan
+23. Tambah relawan
+24. Hapus relawan
+25. Antrean
+26. Tambah permintaan
+27. Batal permintaan depan
+28. Clear antrean
+29. Preview FEFO
+30. Distribusi
+31. Undo
+32. Riwayat undo
+33. Peek undo
+34. Clear undo
+35. Riwayat distribusi
+36. Riwayat permintaan
+37. Audit aktivitas
+38. Status kapasitas
+39. Graf
+40. Rute
+41. BFS
+42. Tutup jalan
+43. Buka jalan
+44. Tanggal
+45. Evaluasi
+46. Arsip batch
+47. Arsip inventaris
+48. Pengadaan PENDING
+0. Keluar > R001 | V001 | Alya | G -> A -> B -> C -> D -> F -> J (17 menit)
+B004: 5 paket
+B002: 8 paket
+B003: 2 paket
+
+
+SiLumbung | 2026-12-15
+ 1. Statistik
+ 2. Inventaris
+ 3. Tambah depan
+ 4. Tambah belakang
+ 5. Cari batch
+ 6. Inspeksi batch
+ 7. Penyesuaian stok
+ 8. Donatur inorder
+ 9. Donatur preorder
+10. Donatur postorder
+11. Donatur min/max
+12. Cari donatur
+13. Tambah donatur
+14. Nonaktif donatur
+15. Hapus donatur
+16. Donasi uang
+17. Pengadaan PASS
+18. Buku kas
+19. Riwayat pengadaan
+20. Penerima
+21. Tambah penerima
+22. Relawan
+23. Tambah relawan
+24. Hapus relawan
+25. Antrean
+26. Tambah permintaan
+27. Batal permintaan depan
+28. Clear antrean
+29. Preview FEFO
+30. Distribusi
+31. Undo
+32. Riwayat undo
+33. Peek undo
+34. Clear undo
+35. Riwayat distribusi
+36. Riwayat permintaan
+37. Audit aktivitas
+38. Status kapasitas
+39. Graf
+40. Rute
+41. BFS
+42. Tutup jalan
+43. Buka jalan
+44. Tanggal
+45. Evaluasi
+46. Arsip batch
+47. Arsip inventaris
+48. Pengadaan PENDING
+0. Keluar > R001 | V001 | Alya | G -> A -> B -> C -> D -> F -> J (17 menit)
+B004: 5 paket
+B002: 8 paket
+B003: 2 paket
+Commit TR1
+
+SiLumbung | 2026-12-15
+ 1. Statistik
+ 2. Inventaris
+ 3. Tambah depan
+ 4. Tambah belakang
+ 5. Cari batch
+ 6. Inspeksi batch
+ 7. Penyesuaian stok
+ 8. Donatur inorder
+ 9. Donatur preorder
+10. Donatur postorder
+11. Donatur min/max
+12. Cari donatur
+13. Tambah donatur
+14. Nonaktif donatur
+15. Hapus donatur
+16. Donasi uang
+17. Pengadaan PASS
+18. Buku kas
+19. Riwayat pengadaan
+20. Penerima
+21. Tambah penerima
+22. Relawan
+23. Tambah relawan
+24. Hapus relawan
+25. Antrean
+26. Tambah permintaan
+27. Batal permintaan depan
+28. Clear antrean
+29. Preview FEFO
+30. Distribusi
+31. Undo
+32. Riwayat undo
+33. Peek undo
+34. Clear undo
+35. Riwayat distribusi
+36. Riwayat permintaan
+37. Audit aktivitas
+38. Status kapasitas
+39. Graf
+40. Rute
+41. BFS
+42. Tutup jalan
+43. Buka jalan
+44. Tanggal
+45. Evaluasi
+46. Arsip batch
+47. Arsip inventaris
+48. Pengadaan PENDING
+0. Keluar > Dipulihkan: R001
+
+SiLumbung | 2026-12-15
+ 1. Statistik
+ 2. Inventaris
+ 3. Tambah depan
+ 4. Tambah belakang
+ 5. Cari batch
+ 6. Inspeksi batch
+ 7. Penyesuaian stok
+ 8. Donatur inorder
+ 9. Donatur preorder
+10. Donatur postorder
+11. Donatur min/max
+12. Cari donatur
+13. Tambah donatur
+14. Nonaktif donatur
+15. Hapus donatur
+16. Donasi uang
+17. Pengadaan PASS
+18. Buku kas
+19. Riwayat pengadaan
+20. Penerima
+21. Tambah penerima
+22. Relawan
+23. Tambah relawan
+24. Hapus relawan
+25. Antrean
+26. Tambah permintaan
+27. Batal permintaan depan
+28. Clear antrean
+29. Preview FEFO
+30. Distribusi
+31. Undo
+32. Riwayat undo
+33. Peek undo
+34. Clear undo
+35. Riwayat distribusi
+36. Riwayat permintaan
+37. Audit aktivitas
+38. Status kapasitas
+39. Graf
+40. Rute
+41. BFS
+42. Tutup jalan
+43. Buka jalan
+44. Tanggal
+45. Evaluasi
+46. Arsip batch
+47. Arsip inventaris
+48. Pengadaan PENDING
+0. Keluar > Perubahan sesi tidak disimpan.

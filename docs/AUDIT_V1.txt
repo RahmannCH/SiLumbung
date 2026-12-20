@@ -1,0 +1,8 @@
+Audit ulang 15 Desember 2026. javac --release 17 pada OpenJDK 21.0.12; Verification: 31/31 lulus.
+Empat reproduksi tambahan (kegagalan kebutuhan rebuild):
+A01 process(true), addRequest("R001,Dapur A,BERAS_1KG,1,J"): ID request selesai dapat dipakai ulang.
+A02 setelah distribusi lalu tambah request, undo kosong; karena tidak ada ledger distribusi terpisah, riwayat aktif hilang.
+A03 action("Hapus batch","B001") berhasil menghapus stok positif 10 paket tanpa event penyesuaian.
+A04 action("Tutup jalan","H,J") mengembalikan Jalan ditutup walaupun tidak ada sisi H-J.
+Review kode: tidak ada cash ledger/purchase; recipient hanya nama pada request; graph close menghapus adjacency, tidak mendukung reopen; evaluasi FIFO/FEFO contoh tetap, bukan engine eksperimen umum. V1 tidak disimpan lintas sesi. GUI belum diuji ulang pada audit ini.
+V2 belum diimplementasikan. Hasil pengujian v1 bukan bukti v2 bebas cacat.
