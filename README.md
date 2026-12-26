@@ -1,18 +1,122 @@
-# SiLumbung v3 - prototipe referensi UAS Algoritma & Struktur Data
-Muhammad Nur Rahman; anggota kedua: [nama dan NIM]. Java 17+, satu gudang, seluruh data sintetis. Source inti ini merupakan referensi berbantuan AI; dosen mewajibkan mahasiswa menulis dan memahami sendiri struktur inti. Kerjakan ulang dan dokumentasikan kontribusi yang sebenarnya.
+<p align="center">
+  <img src="docs/readme/readme-banner.svg" alt="Banner SiLumbung" width="100%" />
+</p>
 
-## Jalankan
-Ekstrak ZIP, buka folder yang berisi `data`, `src`, dan `SiLumbung.jar`. Klik `run-console.bat` atau `run-gui.bat` di Windows, atau `java -jar SiLumbung.jar [--gui]`. Untuk compile dari source gunakan `build.bat` atau `sh build.sh` (JDK, bukan hanya JRE). Semua fitur konsol/GUI menuju `SiLumbungService.action`. Input konsol berupa field dipisahkan koma; GUI menyediakan dialog field. Data dibaca ulang saat startup, perubahan hanya dalam memori; tidak ada pembayaran nyata.
+<h1 align="center">SiLumbung</h1>
 
-## Skenario demo yang dapat diulang
-1. Mulai baru. Statistik: 24 batch, 12 request, 4 relawan, 10 simpul/15 sisi. Preview FEFO: R001 15 paket, B004=5 B002=8 B003=2, rute 17 menit. Commit, cek stok beras 35→20, antrean 12→11, giliran V002. Undo: kembali ke 35,12,V001; ledger menandai REVERSED.
-2. Donasi uang: `C001,D010,200000,BUKTI1`. Buku kas Rp200000, stok tetap.
-3. Pengadaan PASS: `PU001,Toko Pangan,BUKTI2,B025,BERAS_1KG,10,12000,2027-01-20`. Konfirmasi inspeksi. Saldo Rp80000, beras +10 paket. Pembelian berikutnya `PU002,Toko Pangan,BUKTI3,B026,BERAS_1KG,8,12000,2027-01-20` ditolak. Cari donatur D010: pembelian tidak tercatat sebagai donasi pangan donor.
-4. Tutup jalan `G,H`, BFS H false, buka kembali `H,G`, BFS true. Rute J dapat ditampilkan lewat visualisasi rute. Evaluasi menunjukkan FIFO 10 tersalur/10 expired dan FEFO 20/0 pada skenario dua batch, bukan klaim dampak lapangan.
-5. Uji pending: `B026,D010,BISKUIT,2,2026-12-15,2026-12-20,PENDING`; inspeksi `B026,PASS`. Penyesuaian stok `B026,1,Kemasan rusak` tercatat. Setelah batch habis, gunakan Arsip batch untuk memindahkannya dari list aktif tanpa kehilangan riwayat. Pengadaan PENDING juga tersedia; baru dapat dialokasikan setelah inspeksi PASS.
+<p align="center">
+  <strong>Prototipe referensi UAS Algoritma dan Struktur Data untuk satu gudang pangan.</strong><br>
+  <em>Java 17, mode konsol dan GUI Swing, seluruh data sintetis.</em>
+</p>
 
-## Peta source
-`SinglyLinkedList` inventaris dan ledger; `CircularLinkedList` rotasi; `CustomStack` undo; `CustomQueue` antrean dan BFS; `BinarySearchTree` donor; `WeightedGraph` adjacency/BFS/Dijkstra; `RecursiveOperations` dua rekap; `FoodMinHeap` FEFO; `PolicyEvaluation` eksperimen independen; `SiLumbungService` validasi dan commit; `Main` konsol; `SwingUI` GUI; `GraphPanel` visual rute. `docs/BLUEPRINT_REBUILD.md` adalah spesifikasi awal; rincian aktual dan deviasi di `docs/WORKFLOW_IMPLEMENTASI.md`.
+## Konteks
+
+SiLumbung v3 adalah prototipe akademik, bukan sistem operasi gudang nyata. Source inti ini merupakan referensi berbantuan AI. Dosen mewajibkan mahasiswa menulis dan memahami sendiri struktur intinya, jadi repo ini dibaca sebagai bahan belajar dan pembanding, bukan bukti kontribusi final. Anggota kedua tim belum dicantumkan pada README lama dan sengaja tidak dikarang di sini.
+
+## Konsep yang Dipelajari
+
+Tujuh struktur data buatan sendiri dipakai pada peran yang berbeda:
+
+| Struktur | Peran di SiLumbung |
+|---|---|
+| Singly linked list | Inventaris batch dan ledger |
+| Circular linked list | Rotasi giliran relawan |
+| Custom stack | Undo transaksi |
+| Custom queue | Antrean request dan BFS graf |
+| Binary search tree | Pencarian donatur |
+| Weighted graph | Jaringan lokasi, BFS, dan Dijkstra |
+| Min heap | Pemilihan batch FEFO, yang kedaluwarsa lebih dulu keluar lebih dulu |
+
+Ditambah operasi rekursif untuk dua rekap, evaluasi kebijakan FIFO lawan FEFO, dan satu lapisan service yang memvalidasi lalu commit semua aksi konsol maupun GUI.
+
+## Fitur
+
+- Statistik awal skenario demo: 24 batch, 12 request, 4 relawan, graf 10 simpul dan 15 sisi.
+- Preview alokasi FEFO sebelum commit, lalu undo yang menandai ledger sebagai REVERSED.
+- Donasi uang, pengadaan dengan inspeksi PASS atau PENDING, dan penyesuaian stok tercatat.
+- Tutup dan buka jalan pada graf, cek keterjangkauan dengan BFS, dan visualisasi rute di GUI.
+- Arsip batch habis tanpa kehilangan riwayat.
+- Perbandingan FIFO dan FEFO pada skenario dua batch. Angka perbandingannya hasil skenario uji, bukan klaim dampak lapangan.
+
+## Menjalankan
+
+Prasyarat: Java 17 atau lebih baru. Compile dari source butuh JDK, bukan hanya JRE.
+
+```bash
+git clone https://github.com/RahmannCH/SiLumbung.git
+cd SiLumbung
+java -jar SiLumbung.jar          # mode konsol
+java -jar SiLumbung.jar --gui    # mode GUI Swing
+```
+
+Di Windows tersedia `run-console.bat` dan `run-gui.bat`. Compile ulang memakai `build.bat` atau `sh build.sh`.
+
+Input konsol berupa field dipisahkan koma. GUI menyediakan dialog field untuk aksi yang sama.
+
+## Contoh Skenario Demo
+
+Urutan berikut tertulis pada README lama sebagai skenario yang dapat diulang dari data awal:
+
+1. Preview FEFO untuk request R001 sejumlah 15 paket mengambil B004 sebanyak 5, B002 sebanyak 8, dan B003 sebanyak 2, dengan rute 17 menit. Sesudah commit stok beras berubah 35 menjadi 20, antrean 12 menjadi 11, dan giliran berpindah ke V002. Undo mengembalikan ketiganya.
+2. Donasi uang dengan input `C001,D010,200000,BUKTI1` menambah buku kas tanpa mengubah stok.
+3. Menutup jalan `G,H` membuat BFS ke H bernilai false, membuka kembali `H,G` membuatnya true lagi.
+
+<p align="center">
+  <img src="docs/readme/01-dashboard-gui.svg" alt="Dashboard GUI SiLumbung" width="100%" />
+</p>
+
+*Dashboard GUI Swing: stok layak 179 paket, saldo simulasi Rp0, 12 permintaan menunggu, 4 batch mendekati kedaluwarsa.*
+
+<p align="center">
+  <img src="docs/readme/02-preview-fefo.svg" alt="Preview FEFO SiLumbung" width="100%" />
+</p>
+
+*Preview FEFO untuk request R001 sebelum commit.*
+
+<p align="center">
+  <img src="docs/readme/03-visualisasi-rute.svg" alt="Visualisasi rute SiLumbung" width="100%" />
+</p>
+
+*Visualisasi graf rute minimum dari gudang G ke J, 17 menit.*
+
+<p align="center">
+  <img src="docs/readme/04-konsol-skenario.svg" alt="Skenario konsol SiLumbung" width="100%" />
+</p>
+
+*Skenario konsol yang sama: statistik awal, preview FEFO, commit distribusi, lalu statistik sesudahnya.*
+
+## Struktur Source
+
+```text
+SiLumbung/
+├── src/          # Source Java, paket uas.silumbung
+├── data/         # Data awal sintetis
+├── docs/         # Blueprint, workflow implementasi, audit v3
+├── tests/        # Bahan verifikasi
+├── SiLumbung.jar # Hasil build yang bisa dijalankan
+├── build.bat / build.sh
+└── run-console.* / run-gui.*
+```
+
+`docs/BLUEPRINT_REBUILD.md` adalah spesifikasi awal. Rincian aktual dan deviasinya ada di `docs/WORKFLOW_IMPLEMENTASI.md`, auditnya di `docs/AUDIT_V3.md`.
 
 ## Verifikasi
-`java -cp build uas.silumbung.Verification` dari root; pengujian GUI memerlukan display: `java -cp build uas.silumbung.GuiVerification` (Linux headless: xvfb-run). 82 pemeriksaan mesin lulus; log aktual di docs. Audit lengkap di docs/AUDIT_V3.md. GUI uji terarah melalui handler, navigasi semua sidebar, dashboard pada dua ukuran, tabel kas, penerima dan antrean, bukan semua klik/dialog. Data CSV sederhana tanpa quoting; semua SKU dari 4 kode tetap, seed cash kosong, master lokasi tetap. Jangan gunakan untuk operasi pangan atau uang nyata. Tidak ada jaminan bebas cacat; tidak ada penyimpanan lintas sesi, database atau pemulihan crash.
+
+```bash
+java -cp build uas.silumbung.Verification
+java -cp build uas.silumbung.GuiVerification   # butuh display, Linux headless memakai xvfb-run
+```
+
+Dijalankan ulang pada 27 Desember 2026 dengan JDK 21: compile source dan tests lulus, Verification mencetak TOTAL PASS 82, dan GuiVerification di bawah Xvfb mencetak PASS untuk preview, distribusi, undo, pembaruan statistik, donasi uang, buku kas, navigasi dan tabel kas, render graf, 9 navigasi, dashboard dua ukuran, serta tabel master penerima dan antrean. Itu uji terarah lewat handler, bukan uji semua klik dan dialog.
+
+## Status dan Batasan
+
+- Status: prototipe referensi UAS v3, arsip akademik.
+- Data dibaca ulang saat startup dan perubahan hanya hidup di memori. Tidak ada database, penyimpanan lintas sesi, atau pemulihan crash.
+- CSV sederhana tanpa quoting, SKU dari 4 kode tetap, master lokasi tetap, seed kas kosong.
+- Jangan dipakai untuk operasi pangan atau uang nyata. Tidak ada pembayaran nyata dan tidak ada jaminan bebas cacat.
+- Identitas anggota kedua belum dilengkapi pemilik repo.
+
+## Lisensi
+
+Belum ditetapkan. Ini tugas berdua, jadi lisensi menunggu kesepakatan kedua anggota.
